@@ -86,9 +86,10 @@ main{width:min(100%,1120px)}
 <main>
 <section class="panel">
 <h2>① 組合你的泰語音節</h2>
-<div class="group"><strong>聲母類別與聲母按鍵</strong><div id="initialKeys"></div><div class="hint" id="initialInfo"></div></div>
-<div class="group"><strong>前引字／引導子音（可不選）</strong><div id="leadKeys"></div><div class="hint">支援框架：ห นำ、อ นำ；可再擴充其他前引字規則。</div></div>
-<div class="group"><strong>複合聲母／子音連綴（可不選）</strong><div id="clusterKeys"></div><div class="hint">此處先提供常見真複合聲母組合；拼寫合法性與非發音引導子音將分開處理。</div></div>
+<div class="group"><strong>聲母類別與聲母按鍵</strong><div id="initialKeys"></div></div>
+<div class="group"><strong>前引字／引導子音（可不選）</strong><div id="leadKeys"></div></div>
+<div class="group" id="aoWordGroup" style="display:none"><strong>อ นำ固定詞彙</strong><div id="aoWordKeys"></div></div>
+<div class="group"><strong>複合聲母／子音連綴（可不選）</strong><div id="clusterKeys"></div></div>
 <div class="group vowel-section">
 <strong>母音按鍵</strong>
 <div class="vowel-category"><strong>長母音</strong><div id="longVowelKeys"></div></div>
@@ -123,13 +124,13 @@ main{width:min(100%,1120px)}
 <div class="chart"><b>第四聲 [45]</b><img src="tone_contours/tone_4_45.png" alt="第四聲高調值45"/></div>
 <div class="chart"><b>第五聲 [215]</b><img src="tone_contours/tone_5_215.png" alt="第五聲升調值215"/></div>
 </div></section>
-<footer>Thai Tone Builder v0.4.7 · 母音依長母音／短母音／複合母音分組，並列出原始表格特殊形式；轉寫標準已設定為 RTGS＋IPA；完整音節轉寫引擎待完成。</footer>
+<footer>Thai Tone Builder · 聲母介面調整預覽 · 母音依長母音／短母音／複合母音分組，並列出原始表格特殊形式；轉寫標準已設定為 RTGS＋IPA；完整音節轉寫引擎待完成。</footer>
 </main>
 <script>
 const initialGroups={
 "中子音":["ก","จ","ฎ","ฏ","ด","ต","บ","ป","อ"],
 "高子音":["ข","ฃ","ฉ","ฐ","ถ","ผ","ฝ","ศ","ษ","ส","ห"],
-"低子音":["ค","ฅ","ฆ","ง","ช","ซ","ฌ","ญ","ฑ","ฒ","ณ","ท","ธ","น","พ","ฟ","ภ","ม","ย","ร","ล","ว"]
+"低子音":["ค","ฅ","ฆ","ง","ช","ซ","ฌ","ญ","ฑ","ฒ","ณ","ท","ธ","น","พ","ฟ","ภ","ม","ย","ร","ล","ว","ฬ","ฮ"]
 };
 const classOf=Object.fromEntries(Object.entries(initialGroups).flatMap(([g,arr])=>arr.map(c=>[c,g])));
 const vowels=[["-ะ","{C}ะ","short","single","-ะ"],["-ั","{C}ั","short","single","-ั"],["-า","{C}า","long","single","-า"],["-ิ","{C}ิ","short","single","-ิ"],["-ี","{C}ี","long","single","-ี"],["-ึ","{C}ึ","short","single","-ึ"],["-ื","{C}ื","long","single","-ื"],["-ือ","{C}ือ","long","single","-ือ"],["-ุ","{C}ุ","short","single","-ุ"],["-ู","{C}ู","long","single","-ู"],["เ-ะ","เ{C}ะ","long","single","เ-ะ"],["เ-็","เ{C}็","long","single","เ-็"],["เ-","เ{C}","short","single","เ-"],["แ-ะ","แ{C}ะ","long","single","แ-ะ"],["เเ-็","เเ{C}็","long","single","เเ-็"],["เเ-","เเ{C}","short","single","เเ-"],["โ-ะ","โ{C}ะ","short","single","โ-ะ"],["โ-","โ{C}","long","single","โ-"],["เ-าะ","เ{C}าะ","short","single","เ-าะ"],["-็อ","{C}็อ","short","single","-็อ"],["-อ","{C}อ","long","single","-อ"],["-็","{C}็","long","single","-็"],["เ-อะ","เ{C}อะ","short","single","เ-อะ"],["เ-อ","เ{C}อ","long","single","เ-อ"],["เ-ิ","เ{C}ิ","long","single","เ-ิ"],["เ-ียะ","เ{C}ียะ","short","compound","เ-ียะ"],["เ-ีย","เ{C}ีย","short","compound","เ-ีย"],["เ-ือะ","เ{C}ือะ","short","compound","เ-ือะ"],["เ-ือ","เ{C}ือ","short","compound","เ-ือ"],["-ัวะ","{C}ัวะ","short","compound","-ัวะ"],["-ัว","{C}ัว","short","compound","-ัว"],["-ว","{C}ว","short","compound","-ว"],["-ิว","{C}ิว","short","compound","-ิว"],["เ-็ว","เ{C}็ว","short","compound","เ-็ว"],["เ-ว","เ{C}ว","long","compound","เ-ว"],["เเ-ว","เเ{C}ว","long","compound","เเ-ว"],["เ-า","เ{C}า","short","compound","เ-า"],["-าว","{C}าว","long","compound","-าว"],["เ-ียว","เ{C}ียว","short","compound","เ-ียว"],["-ัย","{C}ัย","short","compound","-ัย"],["ใ-","ใ{C}","short","compound","ใ-"],["ไ-","ไ{C}","short","compound","ไ-"],["ไ-ย","ไ{C}ย","short","compound","ไ-ย"],["-าย","{C}าย","long","compound","-าย"],["'-็อย","'{C}็อย","short","compound","'-็อย"],["'-อย","'{C}อย","long","compound","'-อย"],["โ-ย","โ{C}ย","long","compound","โ-ย"],["-ุย","{C}ุย","short","compound","-ุย"],["เ-ย","เ{C}ย","long","compound","เ-ย"],["-วย","{C}วย","short","compound","-วย"],["เ-ือย","เ{C}ือย","short","compound","เ-ือย"],["-ำ","{C}ำ","short","compound","-ำ"]];
@@ -138,11 +139,49 @@ const finals=[["無","", "open"],["ง","ง","live"],["น","น","live"],["ม
 const marks=[["無",""],["่","่"],["้","้"],["๊","๊"],["๋","๋"]];
 const leads=[["無",""],["ห นำ","ห"],["อ นำ","อ"]];
 const clusters=["無","กร","กล","กว","คร","คล","คว","ปร","ปล","พล","พร","ตร"];
-let state={initial:"ก",lead:"",cluster:"無",vowel:2,final:0,mark:""};
+let state={initial:"ก",lead:"",cluster:"無",vowel:2,final:0,mark:"",aoWord:"อย่า"};
 function makeButtons(target,items,active,cb,cls=""){let root=document.getElementById(target);root.innerHTML="";let wrap=document.createElement("div");wrap.className="keys";items.forEach(([label,val,extra])=>{let b=document.createElement("button");b.className="key "+cls+(val===active?" active":"");b.textContent=label;b.onclick=()=>cb(val);wrap.append(b)});root.append(wrap)}
-function drawInitial(){let root=document.getElementById("initialKeys");root.innerHTML="";Object.entries(initialGroups).forEach(([g,arr])=>{let box=document.createElement("div");box.className="group";let title=document.createElement("strong");title.textContent=g;box.append(title);let keys=document.createElement("div");keys.className="keys";arr.forEach(c=>{let b=document.createElement("button");b.className="key"+(state.initial===c?" active":"");b.textContent=c;b.onclick=()=>{state.initial=c;update()};keys.append(b)});box.append(keys);root.append(box)})}
-function set(k,v){state[k]=v;update()}
+const H_LEAD_ALLOWED=["ง","น","ม","ย","ว","ณ","ญ","ล","ร","ฬ"];
+function drawInitial(){
+ let root=document.getElementById("initialKeys");root.innerHTML="";
+ let groups=Object.entries(initialGroups);
+ if(state.lead==="ห"){
+   groups=[["低子音",H_LEAD_ALLOWED]];
+ }
+ groups.forEach(([g,arr])=>{
+   let box=document.createElement("div");box.className="group";
+   let title=document.createElement("strong");title.textContent=g;box.append(title);
+   let keys=document.createElement("div");keys.className="keys";
+   arr.forEach(c=>{
+     let b=document.createElement("button");
+     b.className="key"+(state.initial===c?" active":"");
+     b.textContent=c;
+     b.onclick=()=>{state.initial=c;update()};
+     keys.append(b)
+   });
+   box.append(keys);root.append(box)
+ });
+}
+function set(k,v){
+ state[k]=v;
+ if(k==="lead" && v==="ห" && !H_LEAD_ALLOWED.includes(state.initial)){
+   state.initial="ง";
+ }
+ if(k==="lead" && v==="อ"){
+   state.initial="ย"; state.cluster="無"; state.aoWord="อย่า";
+ }
+ update()
+}
 function render(){
+ const aoMode=state.lead==="อ";
+ const aoGroup=document.getElementById("aoWordGroup");
+ const aoWords=[["อย่า","第二聲｜低調 [21]"],["อยู่","第二聲｜低調 [21]"],["อย่าง","第二聲｜低調 [21]"],["อยาก","第二聲｜低調 [21]"]];
+ aoGroup.style.display=aoMode?"block":"none";
+ makeButtons("aoWordKeys",aoWords.map(([w])=>[w,w]),state.aoWord,w=>set("aoWord",w));
+ document.getElementById("initialKeys").parentElement.style.display=aoMode?"none":"";
+ document.getElementById("clusterKeys").parentElement.style.display=aoMode?"none":"";
+ document.querySelector(".vowel-section").style.display=aoMode?"none":"";
+ document.querySelector(".row2").style.display=aoMode?"none":"";
  drawInitial();
  makeButtons("leadKeys",leads.map(x=>[x[0],x[1]]),state.lead,v=>set("lead",v));
  makeButtons("clusterKeys",clusters.map(x=>[x,x]),state.cluster,v=>set("cluster",v));
@@ -172,7 +211,7 @@ function update(){
  const chartFiles={mid:"tone_1_33.png",low:"tone_2_21.png",fall:"tone_3_51.png",high:"tone_4_45.png",rise:"tone_5_215.png"};
  const chartTitles={mid:"第一聲中平調 [33]",low:"第二聲低調 [21]",fall:"第三聲高降調 [51]",high:"第四聲高調 [45]",rise:"第五聲升調 [215]"};
  let controller=cls, controllerNote="", leadSpecial=false;
- const hMap={"ง":"หง","ญ":"หญ","น":"หน","ม":"หม","ย":"หย","ร":"หร","ล":"หล","ว":"หว"};
+ const hMap={"ง":"หง","ญ":"หญ","น":"หน","ม":"หม","ย":"หย","ร":"หร","ล":"หล","ว":"หว","ณ":"หณ","ฬ":"หฬ"};
  if(state.lead==="ห" && hMap[state.initial]){controller="高子音";controllerNote=`ห นำ：${hMap[state.initial]}，由 ห 的高子音類別控制聲調。`;}
  else if(state.lead==="อ" && state.initial==="ย"){controller="中子音";leadSpecial=true;controllerNote="อ นำ ย 僅適用教材列出的固定詞 อย่า／อยู่／อยาก／อย่าง。";}
  const clustersAllowed=["ปล","กล","ขล","ผล","พล","คล","กว","ขว","คว","ตร","กร","ปร","พร","คร","ขร"];
@@ -198,7 +237,13 @@ function update(){
  }
  if(state.cluster!=="無"&&!clustersAllowed.includes(state.cluster)){tone=null;reason="此複合聲母不在教材列出的連音組合中，暫不判調。";}
 
- document.getElementById("word").textContent=compose();
+ document.getElementById("word").textContent=state.lead==="อ"?state.aoWord:compose();
+ if(state.lead==="อ"){
+   tone="low";
+   reason="อ นำ ย 固定詞彙：此四詞均讀低調 [21]，不套用一般母音／韻尾矩陣。";
+   controller="อ นำ 固定詞彙";
+   controllerNote="僅限 อย่า、อยู่、อย่าง、อยาก，不泛化至其他 อ นำ 拼寫。";
+ }
 
  // Segmental IPA preview. Tone diacritics are withheld until the tone-to-IPA
  // transcription table is completed and validated against the teaching source.
@@ -240,21 +285,25 @@ function update(){
 
  const romanEl=document.getElementById("roman");
  const ipaEl=document.getElementById("ipa");
+ const aoIPA={"อย่า":"jɑː̀","อยู่":"jùː","อย่าง":"jɑː̀ŋ","อยาก":"jɑː̀k̚"};
+ if(state.lead==="อ") ipaValue=aoIPA[state.aoWord]||"";
  const romanValue=""; // RTGS remains hidden until a verified transcription is available.
  romanEl.textContent=romanValue ? "RTGS 羅馬拼音："+romanValue : "";
  romanEl.style.display=romanValue ? "" : "none";
  ipaEl.textContent=ipaValue ? "IPA：/"+ipaValue+"/" : "IPA：此組合尚無已確認的轉寫資料";
  ipaEl.style.display="";
 
- document.getElementById("initialInfo").textContent=state.initial+"｜"+cls+"；判調控制類別："+controller;
+ const initialInfo=document.getElementById("initialInfo"); if(initialInfo) initialInfo.textContent=state.initial+"｜"+cls+"；判調控制類別："+controller;
  document.getElementById("tone").textContent=tone?toneNames[tone][0]:"需補充詞彙／規則資料";
  document.getElementById("toneValue").textContent="調值："+(tone?toneNames[tone][1]:"尚未判定");
  const box=document.getElementById("activeToneChart"),img=document.getElementById("activeToneImage");
  if(tone){box.style.display="block";img.src="tone_contours/"+chartFiles[tone];img.alt=chartTitles[tone]+"聲調運圖";}else box.style.display="none";
- document.getElementById("reason").innerHTML=`<span class="tag">${controller}</span><span class="tag">${short?"短母音":"長母音"}</span><span class="tag">${hasLive?"清尾音":hasDead?"濁尾音":"無尾音"}</span><span class="tag">${m||"無調號"}</span><p>${reason}</p><p>${controllerNote}</p>`;
+ document.getElementById("reason").innerHTML=state.lead==="อ"
+ ? `<span class="tag">固定詞彙例外</span><span class="tag">低調 [21]</span><p>${reason}</p><p>${controllerNote}</p>`
+ : `<span class="tag">${controller}</span><span class="tag">${short?"短母音":"長母音"}</span><span class="tag">${hasLive?"清尾音":hasDead?"濁尾音":"無尾音"}</span><span class="tag">${m||"無調號"}</span><p>${reason}</p><p>${controllerNote}</p>`;
  document.getElementById("rule").textContent="規則來源：你最新上傳的 11_教材規則矩陣。依子音類別、母音長短、尾音類型及聲調符號查表；不存在或空白調值不會自動推測。";
 }
-document.getElementById("reset").onclick=()=>{state={initial:"ก",lead:"",cluster:"無",vowel:2,final:0,mark:""};update()};
+document.getElementById("reset").onclick=()=>{state={initial:"ก",lead:"",cluster:"無",vowel:2,final:0,mark:"",aoWord:"อย่า"};update()};
 document.getElementById("example").onclick=()=>{state={initial:"น",lead:"ห",cluster:"無",vowel:0,final:0,mark:""};update()};
 update();
 </script>

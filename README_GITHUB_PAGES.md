@@ -78,3 +78,13 @@
 - Tone diacritics are intentionally not generated until the tone-to-IPA mapping is validated.
 - Unsupported combinations are labelled as not yet verified rather than guessed.
 - The original vowel table in the source workbook is preserved unchanged.
+
+
+## v0.4.8 — Prefix selector update
+- Removes the explanatory helper text identified in the tested preview.
+- Adds ฬ and ฮ to the general low-consonant selector.
+- When ห นำ is selected, restricts the following-consonant selector to ง น ม ย ว ณ ญ ล ร ฬ.
+- When อ นำ is selected, presents only the four specified lexical forms: อย่า, อยู่, อย่าง, อยาก.
+- The four อ นำ forms are displayed as fixed lexical entries with the currently configured low-tone label [21]; they are not generalized to other spellings.
+- Includes the latest supplied Google Sheets source workbook unchanged.
+- No ZIP was deployed automatically; upload this package to the existing GitHub repository to publish it.

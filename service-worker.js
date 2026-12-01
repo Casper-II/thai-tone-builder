@@ -1,4 +1,4 @@
-const CACHE_NAME = "thai-tone-builder-v047-ipa-preview";
+const CACHE_NAME = "thai-tone-builder-v048-prefix-rules";
 const CORE_ASSETS = [
   "./",
   "./index.html",
