@@ -49,3 +49,32 @@
 - 已同步更新 `11_教材規則矩陣`、`tone_rules_matrix.json` 與 `index.html` 內嵌矩陣。
 - `TB-0001` 測試案例保留為「第二聲｜低調 [21]」。
 - 原始 `02_母音表` 保持不變；部署包僅保留含完整母音資料的 `Thai_Tone_Builder_Google_Sheets_Rule_Source.xlsx`。
+
+
+## v0.4.4 母音按鍵分類
+- 母音選擇區依序分為「長母音」、「短母音」、「複合母音」三組。
+- 保留原有母音項目、索引與選取狀態對應，不更改教材母音表或聲調規則。
+- 更新 Service Worker 快取版本，讓已安裝的 PWA 能取得新版介面。
+
+
+## v0.4.6 母音分類更新
+- 母音按鍵依序分為：長母音、短母音、複合母音。
+- 母音選項依原始 `02_母音表` 的 52 筆母音資料產生。
+- `-ำ` 已納入複合母音選項。
+- 原始表格中的 6 筆「特殊形式」另列為參照項目，不當作一般母音按鍵。
+- 未修改原始 Excel 的 `02_母音表`；分類與拼寫資料均以該工作表原始內容為依據。
+
+
+## v0.4.6 更新內容
+- 依本次上傳的 Google Sheets 規則來源檔同步母音資料、複合聲母清單、教材規則矩陣與測試案例。
+- 原始 `02_母音表` 工作表未被修改；專案內保留本次上傳的來源活頁簿。
+- TB-0001 維持已確認的「第二聲｜低調 [21]」。
+- Service Worker 快取名稱已更新，部署後請重新載入網站以取得新版。
+
+
+## v0.4.7 IPA preview update
+- The spelling preview now renders a segmental IPA transcription for supported onset + vowel + coda combinations.
+- The RTGS line is hidden when no verified RTGS transcription is available.
+- Tone diacritics are intentionally not generated until the tone-to-IPA mapping is validated.
+- Unsupported combinations are labelled as not yet verified rather than guessed.
+- The original vowel table in the source workbook is preserved unchanged.
