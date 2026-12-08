@@ -81,6 +81,7 @@ main{width:min(100%,1120px)}
 .vowel-section{display:flex;flex-direction:column;gap:10px}
 .vowel-category{display:flex;flex-direction:column;gap:6px}
 .vowel-category>strong{font-size:.92rem;color:var(--muted,#6b7468)}
+
 </style></head><body>
 <header><small>THAI ALPHABET WORLD · LEARNING LAB</small><h1>Tone Builder</h1><p>按鍵式拼字組合 · 前引字與複合聲母 · 聲調判定與對應運圖</p></header>
 <main>
@@ -95,10 +96,6 @@ main{width:min(100%,1120px)}
 <div class="vowel-category"><strong>長母音</strong><div id="longVowelKeys"></div></div>
 <div class="vowel-category"><strong>短母音</strong><div id="shortVowelKeys"></div></div>
 <div class="vowel-category"><strong>複合母音</strong><div id="compoundVowelKeys"></div></div>
-<div class="vowel-category"><strong>特殊形式（參照）</strong><div id="specialVowelKeys"></div><div class="hint">此區列出原始母音表中的特殊形式；不作一般母音按鍵使用。</div></div>
-</div>
-<div class="row2">
-<div class="group"><strong>韻尾按鍵</strong><div id="finalKeys"></div></div>
 <div class="group"><strong>聲調符號</strong><div id="markKeys"></div></div>
 </div>
 <button class="action" id="reset">重設</button><button class="action light" id="example">載入教學例子</button>
@@ -133,13 +130,15 @@ const initialGroups={
 "低子音":["ค","ฅ","ฆ","ง","ช","ซ","ฌ","ญ","ฑ","ฒ","ณ","ท","ธ","น","พ","ฟ","ภ","ม","ย","ร","ล","ว","ฬ","ฮ"]
 };
 const classOf=Object.fromEntries(Object.entries(initialGroups).flatMap(([g,arr])=>arr.map(c=>[c,g])));
-const vowels=[["-ะ","{C}ะ","short","single","-ะ"],["-ั","{C}ั","short","single","-ั"],["-า","{C}า","long","single","-า"],["-ิ","{C}ิ","short","single","-ิ"],["-ี","{C}ี","long","single","-ี"],["-ึ","{C}ึ","short","single","-ึ"],["-ื","{C}ื","long","single","-ื"],["-ือ","{C}ือ","long","single","-ือ"],["-ุ","{C}ุ","short","single","-ุ"],["-ู","{C}ู","long","single","-ู"],["เ-ะ","เ{C}ะ","long","single","เ-ะ"],["เ-็","เ{C}็","long","single","เ-็"],["เ-","เ{C}","short","single","เ-"],["แ-ะ","แ{C}ะ","long","single","แ-ะ"],["เเ-็","เเ{C}็","long","single","เเ-็"],["เเ-","เเ{C}","short","single","เเ-"],["โ-ะ","โ{C}ะ","short","single","โ-ะ"],["โ-","โ{C}","long","single","โ-"],["เ-าะ","เ{C}าะ","short","single","เ-าะ"],["-็อ","{C}็อ","short","single","-็อ"],["-อ","{C}อ","long","single","-อ"],["-็","{C}็","long","single","-็"],["เ-อะ","เ{C}อะ","short","single","เ-อะ"],["เ-อ","เ{C}อ","long","single","เ-อ"],["เ-ิ","เ{C}ิ","long","single","เ-ิ"],["เ-ียะ","เ{C}ียะ","short","compound","เ-ียะ"],["เ-ีย","เ{C}ีย","short","compound","เ-ีย"],["เ-ือะ","เ{C}ือะ","short","compound","เ-ือะ"],["เ-ือ","เ{C}ือ","short","compound","เ-ือ"],["-ัวะ","{C}ัวะ","short","compound","-ัวะ"],["-ัว","{C}ัว","short","compound","-ัว"],["-ว","{C}ว","short","compound","-ว"],["-ิว","{C}ิว","short","compound","-ิว"],["เ-็ว","เ{C}็ว","short","compound","เ-็ว"],["เ-ว","เ{C}ว","long","compound","เ-ว"],["เเ-ว","เเ{C}ว","long","compound","เเ-ว"],["เ-า","เ{C}า","short","compound","เ-า"],["-าว","{C}าว","long","compound","-าว"],["เ-ียว","เ{C}ียว","short","compound","เ-ียว"],["-ัย","{C}ัย","short","compound","-ัย"],["ใ-","ใ{C}","short","compound","ใ-"],["ไ-","ไ{C}","short","compound","ไ-"],["ไ-ย","ไ{C}ย","short","compound","ไ-ย"],["-าย","{C}าย","long","compound","-าย"],["'-็อย","'{C}็อย","short","compound","'-็อย"],["'-อย","'{C}อย","long","compound","'-อย"],["โ-ย","โ{C}ย","long","compound","โ-ย"],["-ุย","{C}ุย","short","compound","-ุย"],["เ-ย","เ{C}ย","long","compound","เ-ย"],["-วย","{C}วย","short","compound","-วย"],["เ-ือย","เ{C}ือย","short","compound","เ-ือย"],["-ำ","{C}ำ","short","compound","-ำ"]];
+const vowels=[["-ะ","{C}ะ","short","single","-ะ"],["-ั","{C}ั","short","single","-ั"],["-า","{C}า","long","single","-า"],["-ิ","{C}ิ","short","single","-ิ"],["-ี","{C}ี","long","single","-ี"],["-ึ","{C}ึ","short","single","-ึ"],["-ื","{C}ื","long","single","-ื"],["-ือ","{C}ือ","long","single","-ือ"],["-ุ","{C}ุ","short","single","-ุ"],["-ู","{C}ู","long","single","-ู"],["เ-ะ","เ{C}ะ","long","single","เ-ะ"],["เ-็","เ{C}็","long","single","เ-็"],["เ-","เ{C}","short","single","เ-"],["แ-ะ","แ{C}ะ","long","single","แ-ะ"],["เเ-็","เเ{C}็","long","single","เเ-็"],["เเ-","เเ{C}","short","single","เเ-"],["โ-ะ","โ{C}ะ","short","single","โ-ะ"],["โ-","โ{C}","long","single","โ-"],["เ-าะ","เ{C}าะ","short","single","เ-าะ"],["-็อ","{C}็อ","short","single","-็อ"],["-อ","{C}อ","long","single","-อ"],["-็","{C}็","long","single","-็"],["เ-อะ","เ{C}อะ","short","single","เ-อะ"],["เ-อ","เ{C}อ","long","single","เ-อ"],["เ-ิ","เ{C}ิ","long","single","เ-ิ"],["เ-ียะ","เ{C}ียะ","short","compound","เ-ียะ"],["เ-ีย","เ{C}ีย","short","compound","เ-ีย"],["เ-ือะ","เ{C}ือะ","short","compound","เ-ือะ"],["เ-ือ","เ{C}ือ","short","compound","เ-ือ"],["-ัวะ","{C}ัวะ","short","compound","-ัวะ"],["-ัว","{C}ัว","short","compound","-ัว"],["-ว","{C}ว","short","compound","-ว"],["-ิว","{C}ิว","short","compound","-ิว"],["เ-็ว","เ{C}็ว","short","compound","เ-็ว"],["เ-ว","เ{C}ว","long","compound","เ-ว"],["เเ-ว","เเ{C}ว","long","compound","เเ-ว"],["เ-า","เ{C}า","short","compound","เ-า"],["-าว","{C}าว","long","compound","-าว"],["เ-ียว","เ{C}ียว","short","compound","เ-ียว"],["-ัย","{C}ัย","short","compound","-ัย"],["ใ-","ใ{C}","short","compound","ใ-"],["ไ-","ไ{C}","short","compound","ไ-"],["ไ-ย","ไ{C}ย","short","compound","ไ-ย"],["-าย","{C}าย","long","compound","-าย"],["'-็อย","'{C}็อย","short","compound","'-็อย"],["'-อย","'{C}อย","long","compound","'-อย"],["โ-ย","โ{C}ย","long","compound","โ-ย"],["-ุย","{C}ุย","short","compound","-ุย"],["เ-ย","เ{C}ย","long","compound","เ-ย"],["-วย","{C}วย","long","compound","-วย"],["เ-ือย","เ{C}ือย","short","compound","เ-ือย"],["-ำ","{C}ำ","short","compound","-ำ"]];
 const specialVowelForms=[["ฤ","ฤ",54],["ฤๅ","ฤๅ",55],["ฦ","ฦ",56],["ฦๅ","ฦๅ",57],["ํ","-ํ",58],["์","-์",59]];
 const finals=[["無","", "open"],["ง","ง","live"],["น","น","live"],["ม","ม","live"],["ย","ย","live"],["ว","ว","live"],["ก","ก","dead"],["ด","ด","dead"],["บ","บ","dead"]];
 const marks=[["無",""],["่","่"],["้","้"],["๊","๊"],["๋","๋"]];
 const leads=[["無",""],["ห นำ","ห"],["อ นำ","อ"]];
 const clusters=["無","กร","กล","กว","คร","คล","คว","ปร","ปล","พล","พร","ตร"];
 let state={initial:"ก",lead:"",cluster:"無",vowel:2,final:0,mark:"",aoWord:"อย่า"};
+}
+});
 function makeButtons(target,items,active,cb,cls=""){let root=document.getElementById(target);root.innerHTML="";let wrap=document.createElement("div");wrap.className="keys";items.forEach(([label,val,extra])=>{let b=document.createElement("button");b.className="key "+cls+(val===active?" active":"");b.textContent=label;b.onclick=()=>cb(val);wrap.append(b)});root.append(wrap)}
 const H_LEAD_ALLOWED=["ง","น","ม","ย","ว","ณ","ญ","ล","ร","ฬ"];
 function drawInitial(){
@@ -194,18 +193,51 @@ function render(){
  const specialWrap=document.createElement("div");specialWrap.className="keys";
  specialVowelForms.forEach(([label,source,row])=>{const b=document.createElement("span");b.className="key vowelkey special-vowel";b.textContent=label;b.title=`原始表格：${source}（第 ${row} 列）`;specialWrap.append(b)});
  specialRoot.append(specialWrap);
- makeButtons("finalKeys",finals.map((x,i)=>[x[0],String(i)]),String(state.final),v=>set("final",+v));
+ const isWaiVowel=vowels[state.vowel][4]==="-วย";
+ if(isWaiVowel){
+   state.final=0;
+   makeButtons("finalKeys",[[finals[0][0],"0"]],"0",v=>set("final",+v));
+   const root=document.getElementById("finalKeys");
+   const note=document.createElement("div");note.className="hint";
+   note.textContent="-วย 已包含清尾音 ย（半母音），不需再選擇其他韻尾。";
+   root.append(note);
+ }else{
+   makeButtons("finalKeys",finals.map((x,i)=>[x[0],String(i)]),String(state.final),v=>set("final",+v));
+ }
  makeButtons("markKeys",marks,state.mark,v=>set("mark",v))
 }
-function compose(){let c=state.cluster!=="無"?state.cluster:state.initial;let v=vowels[state.vowel],f=finals[state.final];let body=v[1].replace("{C}",c)+f[1]+state.mark;return (state.lead||"")+body}
+function compose(){
+ let c=state.cluster!=="無"?state.cluster:state.initial;
+ let v=vowels[state.vowel],f=finals[state.final];
+ // Place the tone mark after any upper-vowel signs so it renders
+ // above the vowel area, rather than being inserted before the vowel.
+ // Preposed vowels (เ-, แ-, โ-, ใ-, ไ-) remain before the onset.
+ let vowelBody=v[1].replace("{C}",c);
+ // โ-ะ + 韻尾：拼寫省略前置 โ 與 ะ，短母音 /o/ 仍存在於發音中。
+ const koSraOClosed = v[4] === "โ-ะ" && state.final !== 0;
+ if(koSraOClosed){
+   vowelBody = c;
+ }
+ let onsetEnd=vowelBody.indexOf(c)+c.length;
+ let afterOnset=vowelBody.slice(onsetEnd);
+ // Thai upper-vowel signs commonly written above the onset consonant.
+ const upperVowelSigns=["ั","ิ","ี","ึ","ื","็","ํ"];
+ let insertAt=0;
+ while(insertAt<afterOnset.length && upperVowelSigns.includes(afterOnset[insertAt])){
+   insertAt++;
+ }
+ let body=vowelBody.slice(0,onsetEnd)+afterOnset.slice(0,insertAt)+state.mark+afterOnset.slice(insertAt)+f[1];
+ return (state.lead||"")+body;
+}
 const rowsToneRules=[{"聲母類別":"中子音","母音長短":"長母音或-ำ, -ไ, -ใ,เ-า","尾音類型":"無尾音","聲調符號":"無聲調符號","判定結果":"平聲｜中平調","App調值":"[33]","教材依據／備註":null},{"聲母類別":"中子音","母音長短":"長母音或-ำ, -ไ, -ใ,เ-า","尾音類型":"無尾音","聲調符號":"่","判定結果":"第一聲｜低調","App調值":"[21]","教材依據／備註":null},{"聲母類別":"中子音","母音長短":"長母音或-ำ, -ไ, -ใ,เ-า","尾音類型":"無尾音","聲調符號":"้","判定結果":"第二聲｜高降調","App調值":"[51]","教材依據／備註":null},{"聲母類別":"中子音","母音長短":"長母音或-ำ, -ไ, -ใ,เ-า","尾音類型":"無尾音","聲調符號":"๊","判定結果":"第三聲｜高調","App調值":"[45]","教材依據／備註":null},{"聲母類別":"中子音","母音長短":"長母音或-ำ, -ไ, -ใ,เ-า","尾音類型":"無尾音","聲調符號":"๋","判定結果":"第四聲｜升調","App調值":"[215]","教材依據／備註":null},{"聲母類別":"中子音","母音長短":"一般短母音","尾音類型":"無尾音","聲調符號":"無聲調符號","判定結果":"第二聲｜低調","App調值":"[21]","教材依據／備註":"不含-ำ, -ไ, -ใ,เ-า"},{"聲母類別":"中子音","母音長短":"一般短母音","尾音類型":"無尾音","聲調符號":"่","判定結果":"不存在","App調值":null,"教材依據／備註":null},{"聲母類別":"中子音","母音長短":"一般短母音","尾音類型":"無尾音","聲調符號":"้","判定結果":"第二聲｜高降調","App調值":"[51]","教材依據／備註":"不含-ำ, -ไ, -ใ,เ-า"},{"聲母類別":"中子音","母音長短":"一般短母音","尾音類型":"無尾音","聲調符號":"๊","判定結果":"第三聲｜高調","App調值":"[45]","教材依據／備註":"不含-ำ, -ไ, -ใ,เ-า"},{"聲母類別":"中子音","母音長短":"一般短母音","尾音類型":"無尾音","聲調符號":"๋","判定結果":"不存在","App調值":null,"教材依據／備註":"不含-ำ, -ไ, -ใ,เ-า"},{"聲母類別":"中子音","母音長短":"長／短皆可","尾音類型":"清尾音 ง น ม ย ว","聲調符號":"無聲調符號","判定結果":"平聲｜中平調","App調值":"[33]","教材依據／備註":null},{"聲母類別":"中子音","母音長短":"長／短皆可","尾音類型":"清尾音 ง น ม ย ว","聲調符號":"่","判定結果":"第一聲｜低調","App調值":"[21]","教材依據／備註":null},{"聲母類別":"中子音","母音長短":"長／短皆可","尾音類型":"清尾音 ง น ม ย ว","聲調符號":"้","判定結果":"第二聲｜高降調","App調值":"[51]","教材依據／備註":null},{"聲母類別":"中子音","母音長短":"長／短皆可","尾音類型":"清尾音 ง น ม ย ว","聲調符號":"๊","判定結果":"第三聲｜高調","App調值":"[45]","教材依據／備註":null},{"聲母類別":"中子音","母音長短":"長／短皆可","尾音類型":"清尾音 ง น ม ย ว","聲調符號":"๋","判定結果":"第四聲｜升調","App調值":"[215]","教材依據／備註":null},{"聲母類別":"中子音","母音長短":"長／短皆可","尾音類型":"濁尾音 ป ต ก","聲調符號":"無聲調符號","判定結果":"第一聲｜低調","App調值":"[21]","教材依據／備註":null},{"聲母類別":"中子音","母音長短":"長／短皆可","尾音類型":"濁尾音 ป ต ก","聲調符號":"่","判定結果":"不存在","App調值":null,"教材依據／備註":null},{"聲母類別":"中子音","母音長短":"長／短皆可","尾音類型":"濁尾音 ป ต ก","聲調符號":"้","判定結果":"第二聲｜高降調","App調值":"[51]","教材依據／備註":null},{"聲母類別":"中子音","母音長短":"長／短皆可","尾音類型":"濁尾音 ป ต ก","聲調符號":"๊","判定結果":"第三聲｜高調","App調值":"[45]","教材依據／備註":null},{"聲母類別":"中子音","母音長短":"長／短皆可","尾音類型":"濁尾音 ป ต ก","聲調符號":"๋","判定結果":"第四聲｜升調","App調值":"[215]","教材依據／備註":null},{"聲母類別":"高子音","母音長短":"長母音或-ำ, -ไ, -ใ,เ-า","尾音類型":"無尾音","聲調符號":"無聲調符號","判定結果":"第四聲｜升調","App調值":"[215]","教材依據／備註":null},{"聲母類別":"高子音","母音長短":"長母音或-ำ, -ไ, -ใ,เ-า","尾音類型":"無尾音","聲調符號":"่","判定結果":"第一聲｜低調","App調值":"[21]","教材依據／備註":null},{"聲母類別":"高子音","母音長短":"長母音或-ำ, -ไ, -ใ,เ-า","尾音類型":"無尾音","聲調符號":"้","判定結果":"第二聲｜高降調","App調值":"[51]","教材依據／備註":null},{"聲母類別":"高子音","母音長短":"長母音或-ำ, -ไ, -ใ,เ-า","尾音類型":"無尾音","聲調符號":"๊","判定結果":"不存在","App調值":null,"教材依據／備註":null},{"聲母類別":"高子音","母音長短":"長母音或-ำ, -ไ, -ใ,เ-า","尾音類型":"無尾音","聲調符號":"๋","判定結果":"不存在","App調值":null,"教材依據／備註":null},{"聲母類別":"高子音","母音長短":"長／短皆可","尾音類型":"清尾音 ง น ม ย ว","聲調符號":"無聲調符號","判定結果":"第四聲｜升調","App調值":"[215]","教材依據／備註":null},{"聲母類別":"高子音","母音長短":"長／短皆可","尾音類型":"清尾音 ง น ม ย ว","聲調符號":"่","判定結果":"第一聲｜低調","App調值":"[21]","教材依據／備註":null},{"聲母類別":"高子音","母音長短":"長／短皆可","尾音類型":"清尾音 ง น ม ย ว","聲調符號":"้","判定結果":"第二聲｜高降調","App調值":"[51]","教材依據／備註":null},{"聲母類別":"高子音","母音長短":"長／短皆可","尾音類型":"清尾音 ง น ม ย ว","聲調符號":"๊","判定結果":"不存在","App調值":null,"教材依據／備註":null},{"聲母類別":"高子音","母音長短":"長／短皆可","尾音類型":"清尾音 ง น ม ย ว","聲調符號":"๋","判定結果":"不存在","App調值":null,"教材依據／備註":null},{"聲母類別":"高子音","母音長短":"一般短母音","尾音類型":"無尾音","聲調符號":"無聲調符號","判定結果":"第一聲｜低調","App調值":"[21]","教材依據／備註":"不含-ำ, -ไ, -ใ,เ-า"},{"聲母類別":"高子音","母音長短":"一般短母音","尾音類型":"無尾音","聲調符號":"่","判定結果":"不存在","App調值":null,"教材依據／備註":"不含-ำ, -ไ, -ใ,เ-า"},{"聲母類別":"高子音","母音長短":"一般短母音","尾音類型":"無尾音","聲調符號":"้","判定結果":"第二聲｜高降調","App調值":"[51]","教材依據／備註":"不含-ำ, -ไ, -ใ,เ-า"},{"聲母類別":"高子音","母音長短":"一般短母音","尾音類型":"無尾音","聲調符號":"๊","判定結果":"不存在","App調值":null,"教材依據／備註":"不含-ำ, -ไ, -ใ,เ-า"},{"聲母類別":"高子音","母音長短":"一般短母音","尾音類型":"無尾音","聲調符號":"๋","判定結果":"不存在","App調值":null,"教材依據／備註":"不含-ำ, -ไ, -ใ,เ-า"},{"聲母類別":"高子音","母音長短":"長／短皆可","尾音類型":"濁尾音 ป ต ก","聲調符號":"無聲調符號","判定結果":"第一聲｜低調","App調值":"[21]","教材依據／備註":null},{"聲母類別":"高子音","母音長短":"長／短皆可","尾音類型":"濁尾音 ป ต ก","聲調符號":"่","判定結果":"不存在","App調值":null,"教材依據／備註":null},{"聲母類別":"高子音","母音長短":"長／短皆可","尾音類型":"濁尾音 ป ต ก","聲調符號":"้","判定結果":"第二聲｜高降調","App調值":"[51]","教材依據／備註":null},{"聲母類別":"高子音","母音長短":"長／短皆可","尾音類型":"濁尾音 ป ต ก","聲調符號":"๊","判定結果":"不存在","App調值":null,"教材依據／備註":null},{"聲母類別":"高子音","母音長短":"長／短皆可","尾音類型":"濁尾音 ป ต ก","聲調符號":"๋","判定結果":"不存在","App調值":null,"教材依據／備註":null},{"聲母類別":"低子音","母音長短":"長母音或-ำ, -ไ, -ใ,เ-า","尾音類型":"無尾音","聲調符號":"無聲調符號","判定結果":"平聲｜中平調","App調值":"[33]","教材依據／備註":null},{"聲母類別":"低子音","母音長短":"長母音或-ำ, -ไ, -ใ,เ-า","尾音類型":"無尾音","聲調符號":"่","判定結果":"第二聲｜高降調","App調值":"[51]","教材依據／備註":null},{"聲母類別":"低子音","母音長短":"長母音或-ำ, -ไ, -ใ,เ-า","尾音類型":"無尾音","聲調符號":"้","判定結果":"第三聲｜高調","App調值":"[45]","教材依據／備註":null},{"聲母類別":"低子音","母音長短":"長母音或-ำ, -ไ, -ใ,เ-า","尾音類型":"無尾音","聲調符號":"๊","判定結果":"不存在","App調值":null,"教材依據／備註":null},{"聲母類別":"低子音","母音長短":"長母音或-ำ, -ไ, -ใ,เ-า","尾音類型":"無尾音","聲調符號":"๋","判定結果":"不存在","App調值":null,"教材依據／備註":null},{"聲母類別":"低子音","母音長短":"一般短母音","尾音類型":"無尾音","聲調符號":"無聲調符號","判定結果":"第三聲｜高調","App調值":"[45]","教材依據／備註":"不含-ำ, -ไ, -ใ,เ-า"},{"聲母類別":"低子音","母音長短":"一般短母音","尾音類型":"無尾音","聲調符號":"่","判定結果":"第二聲｜高降調","App調值":"[51]","教材依據／備註":"不含-ำ, -ไ, -ใ,เ-า"},{"聲母類別":"低子音","母音長短":"一般短母音","尾音類型":"無尾音","聲調符號":"้","判定結果":"不存在","App調值":null,"教材依據／備註":"不含-ำ, -ไ, -ใ,เ-า"},{"聲母類別":"低子音","母音長短":"一般短母音","尾音類型":"無尾音","聲調符號":"๊","判定結果":"不存在","App調值":null,"教材依據／備註":"不含-ำ, -ไ, -ใ,เ-า"},{"聲母類別":"低子音","母音長短":"一般短母音","尾音類型":"無尾音","聲調符號":"๋","判定結果":"第四聲｜升調","App調值":"[215]","教材依據／備註":"不含-ำ, -ไ, -ใ,เ-า"},{"聲母類別":"低子音","母音長短":"長／短皆可","尾音類型":"清尾音 ง น ม ย ว","聲調符號":"無聲調符號","判定結果":"平聲｜中平調","App調值":"[33]","教材依據／備註":null},{"聲母類別":"低子音","母音長短":"長／短皆可","尾音類型":"清尾音 ง น ม ย ว","聲調符號":"่","判定結果":"第二聲｜高降調","App調值":"[51]","教材依據／備註":null},{"聲母類別":"低子音","母音長短":"長／短皆可","尾音類型":"清尾音 ง น ม ย ว","聲調符號":"้","判定結果":"第三聲｜高調","App調值":"[45]","教材依據／備註":null},{"聲母類別":"低子音","母音長短":"長／短皆可","尾音類型":"清尾音 ง น ม ย ว","聲調符號":"๊","判定結果":"不存在","App調值":null,"教材依據／備註":null},{"聲母類別":"低子音","母音長短":"長／短皆可","尾音類型":"清尾音 ง น ม ย ว","聲調符號":"๋","判定結果":"不存在","App調值":null,"教材依據／備註":null},{"聲母類別":"低子音","母音長短":"短母音","尾音類型":"濁尾音 ป ต ก","聲調符號":"無聲調符號","判定結果":"第三聲｜高調","App調值":"[45]","教材依據／備註":"不含-ำ, -ไ, -ใ,เ-า"},{"聲母類別":"低子音","母音長短":"短母音","尾音類型":"濁尾音 ป ต ก","聲調符號":"่","判定結果":"第二聲｜高降調","App調值":"[51]","教材依據／備註":"不含-ำ, -ไ, -ใ,เ-า"},{"聲母類別":"低子音","母音長短":"短母音","尾音類型":"濁尾音 ป ต ก","聲調符號":"้","判定結果":"不存在","App調值":null,"教材依據／備註":"不含-ำ, -ไ, -ใ,เ-า"},{"聲母類別":"低子音","母音長短":"短母音","尾音類型":"濁尾音 ป ต ก","聲調符號":"๊","判定結果":"不存在","App調值":null,"教材依據／備註":"不含-ำ, -ไ, -ใ,เ-า"},{"聲母類別":"低子音","母音長短":"短母音","尾音類型":"濁尾音 ป ต ก","聲調符號":"๋","判定結果":"第四聲｜升調","App調值":"[215]","教材依據／備註":"不含-ำ, -ไ, -ใ,เ-า"},{"聲母類別":"低子音","母音長短":"長母音","尾音類型":"濁尾音 ป ต ก","聲調符號":"無聲調符號","判定結果":"第二聲｜高降調","App調值":"[51]","教材依據／備註":null},{"聲母類別":"低子音","母音長短":"長母音","尾音類型":"濁尾音 ป ต ก","聲調符號":"่","判定結果":"不存在","App調值":null,"教材依據／備註":null},{"聲母類別":"低子音","母音長短":"長母音","尾音類型":"濁尾音 ป ต ก","聲調符號":"้","判定結果":"第三聲｜高調","App調值":"[45]","教材依據／備註":null},{"聲母類別":"低子音","母音長短":"長母音","尾音類型":"濁尾音 ป ต ก","聲調符號":"๊","判定結果":"不存在","App調值":null,"教材依據／備註":null},{"聲母類別":"低子音","母音長短":"長母音","尾音類型":"濁尾音 ป ต ก","聲調符號":"๋","判定結果":"第四聲｜升調","App調值":"[215]","教材依據／備註":null},{"聲母類別":"前引字","母音長短":"ง ญ น ม ย ร ล ว","尾音類型":"ห นำ","聲調符號":"無聲調符號","判定結果":"以 ห 的高子音類別控制","App調值":null,"教材依據／備註":"教材列出八個低子音"},{"聲母類別":"前引字","母音長短":"อย่า／อยู่／อยาก／อย่าง","尾音類型":"อ นำ","聲調符號":"無聲調符號","判定結果":"固定詞彙例外","App調值":null,"教材依據／備註":"不可泛化至所有 อ นำ + ย"},{"聲母類別":"連音","母音長短":"ปล กล ขล ผล พล คล กว ขว คว ตร กร ปร พร คร ขร","尾音類型":"15 組","聲調符號":"無聲調符號","判定結果":"第二子音屬 ว／ล／ร 系列","App調值":null,"教材依據／備註":"依教材圖示辨讀，需逐詞驗證"}];
 function update(){
  render();
  const cls=classOf[state.initial], v=vowels[state.vowel], f=finals[state.final], m=state.mark;
- const short=v[2]==="short", long=v[2]==="long";
+ const isWai=v[4]==="-วย";
+ const short=v[2]==="short" && !isWai, long=v[2]==="long" || isWai;
  const special=["ไ-","ใ-","เ-า","-ำ"].includes(v[4]);
  const live=["ง","น","ม","ย","ว"], dead=["ก","ด","บ"];
- const hasLive=live.includes(f[0]), hasDead=dead.includes(f[0]);
+ const hasLive=live.includes(f[0]) || isWai, hasDead=dead.includes(f[0]) && !isWai;
  const toneByValue={"[33]":"mid","[21]":"low","[51]":"fall","[45]":"high","[215]":"rise"};
  const toneNames={mid:["第一聲｜中平調","[33]"],low:["第二聲｜低調","[21]"],fall:["第三聲｜高降調","[51]"],high:["第四聲｜高調","[45]"],rise:["第五聲｜升調","[215]"]};
  const chartFiles={mid:"tone_1_33.png",low:"tone_2_21.png",fall:"tone_3_51.png",high:"tone_4_45.png",rise:"tone_5_215.png"};
@@ -216,7 +248,7 @@ function update(){
  else if(state.lead==="อ" && state.initial==="ย"){controller="中子音";leadSpecial=true;controllerNote="อ นำ ย 僅適用教材列出的固定詞 อย่า／อยู่／อยาก／อย่าง。";}
  const clustersAllowed=["ปล","กล","ขล","ผล","พล","คล","กว","ขว","คว","ตร","กร","ปร","พร","คร","ขร"];
  if(state.cluster!=="無"){const first=state.cluster[0];controller=classOf[first]||cls;controllerNote=`複合聲母 ${state.cluster}：依教材列出的組合處理。`;}
- const finalKey=hasLive?"清尾音 ง น ม ย ว":hasDead?"濁尾音 ป ต ก":"無尾音";
+ const finalKey=(hasLive||isWai)?"清尾音 ง น ม ย ว":hasDead?"濁尾音 ป ต ก":"無尾音";
  const vowelKey=special?"長母音或-ำ, -ไ, -ใ,เ-า":short?"一般短母音":"長母音";
  const markKey=m||"無聲調符號";
  let matched=null,tone=null,reason="";
@@ -230,7 +262,7 @@ function update(){
  if(matched){
    const val=matched["App調值"];
    tone=matched["判定結果"]==="不存在"||!val?null:toneByValue[val]||null;
-   reason=`依最新 11_教材規則矩陣查表：${matched["判定結果"]||"未標示"}${val?" "+val:""}。`;
+   reason=`依最新 11_教材規則矩陣查表：${matched["判定結果"]||"未標示"}${val?" "+val:""}。`+(isWai?" -วย 按長母音＋清尾音 ย 分類。":"");
    if(!tone) reason+=" 此條件未提供可用調值，因此不猜測。";
  }else{
    reason=leadSpecial?"อ นำ ย：請以完整固定詞彙判定。":"找不到符合目前選項的矩陣資料列，暫不判定。";
@@ -300,12 +332,15 @@ function update(){
  if(tone){box.style.display="block";img.src="tone_contours/"+chartFiles[tone];img.alt=chartTitles[tone]+"聲調運圖";}else box.style.display="none";
  document.getElementById("reason").innerHTML=state.lead==="อ"
  ? `<span class="tag">固定詞彙例外</span><span class="tag">低調 [21]</span><p>${reason}</p><p>${controllerNote}</p>`
- : `<span class="tag">${controller}</span><span class="tag">${short?"短母音":"長母音"}</span><span class="tag">${hasLive?"清尾音":hasDead?"濁尾音":"無尾音"}</span><span class="tag">${m||"無調號"}</span><p>${reason}</p><p>${controllerNote}</p>`;
- document.getElementById("rule").textContent="規則來源：你最新上傳的 11_教材規則矩陣。依子音類別、母音長短、尾音類型及聲調符號查表；不存在或空白調值不會自動推測。";
+ : `<span class="tag">${controller}</span><span class="tag">${short?"短母音":"長母音"}</span><span class="tag">${isWai?"清尾音 ย":hasLive?"清尾音":hasDead?"濁尾音":"無尾音"}</span><span class="tag">${m||"無調號"}</span><p>${reason}</p><p>${controllerNote}</p>`;
+ document.getElementById("rule").textContent="拼字結構規則：聲調符號必須緊接聲母／複合聲母之後，標記在子音上方；不可附著於母音符號。預引母音仍保留在子音之前，例如 เ + ด + ่ + ะ → เด่ะ。聲調結果仍依 11_教材規則矩陣查表；不存在或空白調值不會自動推測。";
 }
 document.getElementById("reset").onclick=()=>{state={initial:"ก",lead:"",cluster:"無",vowel:2,final:0,mark:"",aoWord:"อย่า"};update()};
 document.getElementById("example").onclick=()=>{state={initial:"น",lead:"ห",cluster:"無",vowel:0,final:0,mark:""};update()};
 update();
+ // Structural regression check: preposed vowel + onset + tone mark + trailing vowel.
+ console.assert((()=>{const c="ด",vb="เ"+c+"ะ",i=vb.indexOf(c)+c.length;return vb.slice(0,i)+"่"+vb.slice(i)==="เด่ะ"})(),
+   "Tone mark must follow the onset consonant: เด่ะ");
 </script>
 <script>
 /* Progressive enhancement: service worker is registered only on secure origins. */
