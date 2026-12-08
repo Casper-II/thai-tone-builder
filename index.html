@@ -137,8 +137,6 @@ const marks=[["無",""],["่","่"],["้","้"],["๊","๊"],["๋","๋"]]
 const leads=[["無",""],["ห นำ","ห"],["อ นำ","อ"]];
 const clusters=["無","กร","กล","กว","คร","คล","คว","ปร","ปล","พล","พร","ตร"];
 let state={initial:"ก",lead:"",cluster:"無",vowel:2,final:0,mark:"",aoWord:"อย่า"};
-}
-});
 function makeButtons(target,items,active,cb,cls=""){let root=document.getElementById(target);root.innerHTML="";let wrap=document.createElement("div");wrap.className="keys";items.forEach(([label,val,extra])=>{let b=document.createElement("button");b.className="key "+cls+(val===active?" active":"");b.textContent=label;b.onclick=()=>cb(val);wrap.append(b)});root.append(wrap)}
 const H_LEAD_ALLOWED=["ง","น","ม","ย","ว","ณ","ญ","ล","ร","ฬ"];
 function drawInitial(){

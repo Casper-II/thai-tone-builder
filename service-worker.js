@@ -1,4 +1,4 @@
-const CACHE_NAME = "thai-tone-builder-v0412-backend-only";
+const CACHE_NAME = "thai-tone-builder-v0-4-12-1-buttons-restored";
 const CORE_ASSETS = [
   "./",
   "./index.html",
