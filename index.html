@@ -91,6 +91,14 @@ main{width:min(100%,1120px)}
 <div class="group"><strong>前引字／引導子音（可不選）</strong><div id="leadKeys"></div></div>
 <div class="group" id="aoWordGroup" style="display:none"><strong>อ นำ固定詞彙</strong><div id="aoWordKeys"></div></div>
 <div class="group"><strong>複合聲母／子音連綴（可不選）</strong><div id="clusterKeys"></div></div>
+<div class="group">
+<strong>韻尾按鍵</strong>
+<div id="finalKeys"></div>
+</div>
+<div class="group">
+<strong>特殊母音與拼寫形式</strong>
+<div id="specialVowelKeys"></div>
+</div>
 <div class="group vowel-section">
 <strong>母音按鍵</strong>
 <div class="vowel-category"><strong>長母音</strong><div id="longVowelKeys"></div></div>
@@ -177,8 +185,8 @@ function render(){
  makeButtons("aoWordKeys",aoWords.map(([w])=>[w,w]),state.aoWord,w=>set("aoWord",w));
  document.getElementById("initialKeys").parentElement.style.display=aoMode?"none":"";
  document.getElementById("clusterKeys").parentElement.style.display=aoMode?"none":"";
- document.querySelector(".vowel-section").style.display=aoMode?"none":"";
- document.querySelector(".row2").style.display=aoMode?"none":"";
+ const vowelSection=document.querySelector(".vowel-section"); if(vowelSection) vowelSection.style.display=aoMode?"none":"";
+ const row2=document.querySelector(".row2"); if(row2) row2.style.display=aoMode?"none":"";
  drawInitial();
  makeButtons("leadKeys",leads.map(x=>[x[0],x[1]]),state.lead,v=>set("lead",v));
  makeButtons("clusterKeys",clusters.map(x=>[x,x]),state.cluster,v=>set("cluster",v));
